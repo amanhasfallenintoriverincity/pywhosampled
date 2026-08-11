@@ -2,11 +2,11 @@
 
 # whosampled
 
-[![PyPI version](https://img.shields.io/pypi/v/whosampled?color=blue)](https://pypi.org/project/whosampled/)
-[![Python](https://img.shields.io/pypi/pyversions/whosampled?color=blue)](https://pypi.org/project/whosampled/)
+[![PyPI version](https://img.shields.io/pypi/v/pywhosampled?color=blue)](https://pypi.org/project/pywhosampled/)
+[![Python](https://img.shields.io/pypi/pyversions/pywhosampled?color=blue)](https://pypi.org/project/pywhosampled/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Status](https://img.shields.io/pypi/status/whosampled)](https://pypi.org/project/whosampled/)
-[![Downloads](https://img.shields.io/pypi/dm/whosampled?color=blue)](https://pypi.org/project/whosampled/)
+[![Status](https://img.shields.io/pypi/status/pywhosampled)](https://pypi.org/project/pywhosampled/)
+[![Downloads](https://img.shields.io/pypi/dm/pywhosampled?color=blue)](https://pypi.org/project/pywhosampled/)
 
 [WhoSampled.com](https://www.whosampled.com/)에서 샘플, 커버, 리믹스 정보를 가져오는 파이썬 라이브러리.
 
@@ -32,13 +32,13 @@
 ## 설치
 
 ```bash
-pip install whosampled
+pip install pywhosampled
 ```
 
 소스에서 설치:
 
 ```bash
-git clone https://github.com/whosampled-pip/whosampled.git
+git clone https://github.com/amanhasfallenintoriverincity/pywhosampled.git
 cd whosampled
 pip install .
 ```

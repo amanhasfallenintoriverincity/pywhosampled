@@ -4,13 +4,13 @@ with open("README.md", "r", encoding="utf-8") as f:
     long_description = f.read()
 
 setup(
-    name="whosampled",
+    name="pywhosampled",
     version="1.0.0",
-    author="whosampled-pip",
+    author="amanhasfallenintoriverincity",
     description="A Python library for fetching song sample, cover, and remix information from WhoSampled.com",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/whosampled-pip",
+    url="https://github.com/amanhasfallenintoriverincity/pywhosampled",
     packages=find_packages(exclude=["tests", "examples"]),
     install_requires=[
         "cloudscraper>=1.2.71",

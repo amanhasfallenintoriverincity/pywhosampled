@@ -2,11 +2,11 @@
 
 # whosampled
 
-[![PyPI version](https://img.shields.io/pypi/v/whosampled?color=blue)](https://pypi.org/project/whosampled/)
-[![Python](https://img.shields.io/pypi/pyversions/whosampled?color=blue)](https://pypi.org/project/whosampled/)
+[![PyPI version](https://img.shields.io/pypi/v/pywhosampled?color=blue)](https://pypi.org/project/pywhosampled/)
+[![Python](https://img.shields.io/pypi/pyversions/pywhosampled?color=blue)](https://pypi.org/project/pywhosampled/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Status](https://img.shields.io/pypi/status/whosampled)](https://pypi.org/project/whosampled/)
-[![Downloads](https://img.shields.io/pypi/dm/whosampled?color=blue)](https://pypi.org/project/whosampled/)
+[![Status](https://img.shields.io/pypi/status/pywhosampled)](https://pypi.org/project/pywhosampled/)
+[![Downloads](https://img.shields.io/pypi/dm/pywhosampled?color=blue)](https://pypi.org/project/pywhosampled/)
 
 A Python library for fetching song sample, cover, and remix data from [WhoSampled.com](https://www.whosampled.com/).
 
@@ -32,13 +32,13 @@ A Python library for fetching song sample, cover, and remix data from [WhoSample
 ## Installation
 
 ```bash
-pip install whosampled
+pip install pywhosampled
 ```
 
 From source:
 
 ```bash
-git clone https://github.com/whosampled-pip/whosampled.git
+git clone https://github.com/amanhasfallenintoriverincity/pywhosampled.git
 cd whosampled
 pip install .
 ```
