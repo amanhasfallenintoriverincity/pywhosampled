@@ -35,15 +35,15 @@
 pip install pywhosampled
 ```
 
-소스에서 설치:
+소스에서 설치하려면:
 
 ```bash
 git clone https://github.com/amanhasfallenintoriverincity/pywhosampled.git
-cd whosampled
+cd pywhosampled
 pip install .
 ```
 
-Python 3.8 이상이 필요합니다. 실행 시 필요한 패키지는 두 개입니다. `cloudscraper`는 WhoSampled의 Cloudflare 안티봇 검증을 처리하고, `beautifulsoup4`는 HTML 파싱을 담당합니다.
+Python 3.8 이상이 필요합니다. 의존 패키지는 `cloudscraper`(WhoSampled의 Cloudflare 안티봇 검증 우회)와 `beautifulsoup4`(HTML 파싱) 두 가지입니다.
 
 ## 빠른 시작
 
@@ -56,7 +56,7 @@ client = WhoSampledClient()
 results = client.search("Kanye West Bound 2")
 print(results.top_hit)  # Track: Bound 2 by Kanye West feat. Charlie Wilson
 
-# 트랙 상세 정보 가져오기 (샘플/커버/리믹스 각각 3~5개)
+# 트랙 상세 정보 (샘플/커버/리믹스 각 3~5개)
 detail = client.get_track_detail("Kanye West", "Bound 2")
 
 print(detail.track.full_title)    # Bound 2 by Kanye West feat. Charlie Wilson
@@ -65,14 +65,14 @@ print(detail.track.album)         # Yeezus
 print(detail.track.genre)         # Hip-Hop / Rap / R&B
 print(detail.track.producers)     # ['Kanye West', "Ché Pope", 'Eric Danchick', ...]
 
-# 이 곡이 샘플한 원곡들
+# 이 곡이 샘플한 원곡
 for s in detail.samples:
     print(f"  {s.track_title} by {s.artist} ({s.year}) [{s.sample_type}]")
 #   Bound by Ponderosa Twins Plus One (1971) [Multiple Elements]
 #   Sweet Nothin's by Brenda Lee (1959) [Vocals / Lyrics]
 #   Aeroplane (Reprise) by Wee (1977) [Multiple Elements]
 
-# 이 곡을 샘플한 곡들
+# 이 곡을 샘플한 곡
 for s in detail.sampled_in:
     print(f"  {s.track_title} by {s.artist} ({s.year})")
 
@@ -84,13 +84,13 @@ for s in detail.covers:
 ## 기능
 
 - 키워드로 트랙, 아티스트, 샘플 관계 검색
-- 트랙 메타데이터: 앨범, 연도, 장르, 레이블, 프로듀서, 태그
-- 어떤 곡이 무엇을 샘플했는지, 어떤 곡이 이 곡을 샘플했는지, 커버와 리믹스 조회
-- "See All" 페이지를 통해 전체 샘플/커버/리믹스 목록 가져오기
-- 아티스트 통계, 별명, 소속 그룹, 인기 트랙 조회
-- 요청 간 최소 대기 시간을 설정할 수 있는 내장 속도 제한
-- 일시적 실패에 대한 자동 재시도 (Cloudflare 403, 429, 5xx, 네트워크 오류)
-- 컨텍스트 매니저로 세션 자동 정리
+- 트랙 메타데이터 조회 (앨범, 연도, 장르, 레이블, 프로듀서, 태그)
+- 샘플 / 리믹스 / 커버 양방향 관계 조회 (어떤 곡을 샘플했는지, 어떤 곡이 이 곡을 샘플했는지)
+- "See All" 페이지에서 전체 샘플/커버/리믹스 목록 가져오기
+- 아티스트 정보: 통계, 별명, 소속 그룹, 인기 트랙
+- 요청 간격 조절로 속도 제한 (delay 설정 가능)
+- 일시적 오류 자동 재시도 (Cloudflare 403, 429, 5xx, 네트워크 오류)
+- 컨텍스트 매니저(`with`) 지원으로 세션 자동 종료
 
 ## API 레퍼런스
 
@@ -108,7 +108,7 @@ client = WhoSampledClient(
 <details>
 <summary><b>search(query: str) → SearchResult</b></summary>
 
-WhoSampled에서 트랙, 아티스트, 샘플 관계를 검색한다.
+WhoSampled에서 트랙, 아티스트, 샘플 관계를 검색합니다.
 
 ```python
 results = client.search("Eminem My Name Is")
@@ -121,7 +121,7 @@ results.connections   # List[str] — 샘플 관계 설명
 <details>
 <summary><b>search_tracks(query: str) → List[Track]</b></summary>
 
-검색 결과 중 트랙만 반환한다. 최상위 매치가 먼저 오고 URL 기준으로 중복을 제거한다.
+검색 결과에서 트랙만 반환합니다. 최상위 매치가 먼저 오고, URL 기준으로 중복을 제거합니다.
 
 ```python
 tracks = client.search_tracks("Madonna Vogue")
@@ -133,13 +133,13 @@ for track in tracks:
 <details>
 <summary><b>get_track_detail(artist: str, track: str) → TrackDetail</b></summary>
 
-샘플, 커버, 리믹스를 포함한 트랙 상세 정보를 가져온다. 메인 트랙 페이지에는 카테고리당 3~5개가 나온다. 전체 목록이 필요하면 `get_all_samples` / `get_all_sampled_in` / `get_all_covers` / `get_all_remixes`를 쓴다.
+샘플, 커버, 리믹스를 포함한 트랙 상세 정보를 가져옵니다. 메인 트랙 페이지에는 카테고리당 3~5개가 표시됩니다. 전체 목록이 필요하면 `get_all_samples` / `get_all_sampled_in` / `get_all_covers` / `get_all_remixes`를 사용하세요.
 
 ```python
 detail = client.get_track_detail("Kanye West", "Bound 2")
 detail.track        # Track — 메타데이터
-detail.samples      # List[Sample] — 이 곡이 샘플한 곡들
-detail.sampled_in   # List[Sample] — 이 곡을 샘플한 곡들
+detail.samples      # List[Sample] — 이 곡이 샘플한 곡
+detail.sampled_in   # List[Sample] — 이 곡을 샘플한 곡
 detail.covers       # List[Sample] — 커버 버전
 detail.remixes      # List[Sample] — 리믹스
 ```
@@ -148,7 +148,7 @@ detail.remixes      # List[Sample] — 리믹스
 <details>
 <summary><b>get_track_detail_by_url(url: str) → TrackDetail</b></summary>
 
-전체 URL 또는 상대 경로로 트랙 상세 정보를 가져온다.
+전체 URL 또는 상대 경로로 트랙 상세 정보를 가져옵니다.
 
 ```python
 detail = client.get_track_detail_by_url("/Kanye-West/Bound-2/")
@@ -159,31 +159,31 @@ detail = client.get_track_detail_by_url("/Kanye-West/Bound-2/")
 <details>
 <summary><b>get_all_samples(artist: str, track: str) → List[Sample]</b></summary>
 
-"See All" 페이지를 통해 이 곡이 샘플한 전체 곡 목록을 가져온다.
+"See All" 페이지에서 이 곡이 샘플한 전체 곡 목록을 가져옵니다.
 </details>
 
 <details>
 <summary><b>get_all_sampled_in(artist: str, track: str) → List[Sample]</b></summary>
 
-이 곡을 샘플한 전체 곡 목록을 가져온다.
+이 곡을 샘플한 전체 곡 목록을 가져옵니다.
 </details>
 
 <details>
 <summary><b>get_all_covers(artist: str, track: str) → List[Sample]</b></summary>
 
-커버 버전을 가져온다. WhoSampled에 커버 전용 "See All" 페이지가 없어서 메인 트랙 페이지에 나오는 커버 목록을 반환한다.
+커버 버전을 가져옵니다. WhoSampled에 커버 전용 "See All" 페이지가 없기 때문에, 메인 트랙 페이지에 표시되는 커버 목록을 반환합니다.
 </details>
 
 <details>
 <summary><b>get_all_remixes(artist: str, track: str) → List[Sample]</b></summary>
 
-리믹스를 가져온다. 커버와 마찬가지로 "See All" 페이지가 없어서 메인 트랙 페이지의 리믹스 목록을 반환한다.
+리믹스를 가져옵니다. 커버와 마찬가지로 "See All" 페이지가 없어서 메인 트랙 페이지의 리믹스 목록을 반환합니다.
 </details>
 
 <details>
 <summary><b>get_artist(artist: str) → ArtistDetail</b></summary>
 
-아티스트 페이지에서 통계, 별명, 소속 그룹, 인기 트랙을 가져온다.
+아티스트 페이지에서 통계, 별명, 소속 그룹, 인기 트랙을 가져옵니다.
 
 ```python
 artist = client.get_artist("Kanye West")
@@ -201,7 +201,7 @@ artist.tracks         # List[Track] — 인기 트랙
 <details>
 <summary><b>get_artist_by_url(url: str) → ArtistDetail</b></summary>
 
-전체 URL 또는 상대 경로로 아티스트 정보를 가져온다.
+전체 URL 또는 상대 경로로 아티스트 정보를 가져옵니다.
 
 ```python
 artist = client.get_artist_by_url("/Kanye-West/")
@@ -215,7 +215,7 @@ with WhoSampledClient(delay=2.0) as client:
     samples = client.get_all_samples("Wu-Tang Clan", "C.R.E.A.M.")
 ```
 
-블록을 빠져나갈 때 세션이 자동으로 닫힌다.
+`with` 블록이 끝나면 세션이 자동으로 닫힙니다.
 
 ## 데이터 모델
 
@@ -238,7 +238,7 @@ track.image_url         # Optional[str] — 앨범 아트 URL
 track.full_title        # str — "Bound 2 by Kanye West feat. Charlie Wilson" (프로퍼티)
 ```
 
-상세 페이지에서 채워지는 연결 카운트 필드(`contains_samples_count`, `sampled_in_count`, `covered_in_count`, `remixed_in_count`)도 있다.
+상세 페이지에서 채워지는 연결 카운트 필드(`contains_samples_count`, `sampled_in_count`, `covered_in_count`, `remixed_in_count`)도 있습니다.
 </details>
 
 <details>
@@ -276,14 +276,14 @@ artist.total_remixes   # Optional[int]
 
 | 예외 | 설명 |
 |---|---|
-| `WhoSampledError` | 라이브러리 모든 오류의 기본 예외 |
-| `TrackNotFoundError` | 트랙 페이지가 404를 반환 |
-| `ArtistNotFoundError` | 아티스트 페이지가 404를 반환 |
-| `PageNotFoundError` | WhoSampled에서 일반 404 |
-| `RateLimitError` | 재시도 후에도 429 요청 제한 걸림 |
-| `ParseError` | HTML 구조가 예상과 다름 |
+| `WhoSampledError` | 모든 오류의 기본 예외 |
+| `TrackNotFoundError` | 트랙 페이지가 404를 반환함 |
+| `ArtistNotFoundError` | 아티스트 페이지가 404를 반환함 |
+| `PageNotFoundError` | 일반 404 |
+| `RateLimitError` | 재시도 후에도 429로 요청이 제한됨 |
+| `ParseError` | HTML 구조가 예상과 달라 파싱 실패 |
 
-모든 예외는 `WhoSampledError`를 상속한다.
+모든 예외는 `WhoSampledError`를 상속합니다.
 
 ## 예제
 
@@ -298,7 +298,7 @@ with WhoSampledClient(delay=2.0) as client:
         print(f"{s.track_title} by {s.artist} ({s.year}) — {s.sample_type}")
 ```
 
-### 검색 후 상세 정보 한 번에
+### 검색 후 상세 정보까지 한 번에
 
 ```python
 from whosampled import WhoSampledClient
@@ -325,7 +325,7 @@ print(f"{artist.name}: 샘플 {artist.total_samples}개, 커버 {artist.total_co
 
 ## 요청 제한
 
-WhoSampled는 요청을 너무 많이 보내는 IP를 제한하거나 차단할 수 있다. 이 라이브러리는 요청 사이에 대기 시간을 두며 기본값은 1초다. 대량으로 요청할 때는 대기 시간을 늘린다.
+WhoSampled는 요청이 잦은 IP를 제한하거나 차단할 수 있습니다. 이 라이브러리는 요청 사이에 대기 시간을 두며, 기본값은 1초입니다. 대량으로 요청해야 한다면 대기 시간을 늘려주세요.
 
 ```python
 client = WhoSampledClient(delay=2.0)  # 요청 간 2초 대기
@@ -333,7 +333,7 @@ client = WhoSampledClient(delay=2.0)  # 요청 간 2초 대기
 
 ## 면책
 
-이 라이브러리는 WhoSampled의 공개 웹 페이지를 스크랩한다. WhoSampled와 제휴하거나 보증받은 것이 아니다. 요청 간 적절한 대기 시간을 두어 서버에 부하를 주지 않도록 한다. WhoSampled 사이트를 방문하고 커뮤니티에 기여하는 것도 좋은 방법이다.
+이 라이브러리는 WhoSampled의 공개 웹 페이지를 스크랩합니다. WhoSampled와 어떠한 제휴나 공식 관계도 없습니다. 서버에 무리가 가지 않도록 요청 간 적절한 간격을 유지해 주세요. WhoSampled 사이트를 직접 방문하고 커뮤니티에 기여하는 것도 좋습니다.
 
 ## 라이선스
 
